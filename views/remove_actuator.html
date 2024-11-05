@@ -1,0 +1,26 @@
+{% extends "menu.html" %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sensores.css') }}">
+    <link rel="stylesheet" href="/static/css/sensores.css">
+    {% block title %}<title>Remover Atuador</title>{% endblock %}
+<body>
+    <div class="container">
+        <div class="remove_box">
+            <h3>Remover Atuadores</h3>
+            <form action="http://localhost:5000/del_actuator" method="post">
+                <select name="atuador" class="input">
+                    <option value="">Escolha o atuador</option>
+                    {% for key, value in atuadores.items() %}
+                        <option>{{ key }}</option>
+                    {% endfor %}
+                </select>
+                <div class="botoes">
+                    <p id="botao_deletar" ><input type="submit"
+                        value="Deletar"></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "menu.html" %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sensores.css') }}">
+    {% block title %}<title>Editar Sensor</title>{% endblock %}
+</head>
+<div class="container">
+    <div class="input_group">
+        <h2>Editar Sensor: {{ sensor_id }}</h2>
+        <form action="{{ url_for('sensor.salvar_sensor_editado') }}" method="POST">
+            <input type="hidden" name="sensor_antigo" value="{{ sensor_id }}">
+            <div>
+                <label for="sensor_novo">Novo nome do sensor:</label>
+                <input type="text" id="sensor_novo" name="sensor_novo" value="{{ sensor_id }}" required>
+            </div>
+            <div class="botoes">
+                <input type="submit" value="Salvar">
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

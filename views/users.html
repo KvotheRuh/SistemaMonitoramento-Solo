@@ -1,0 +1,41 @@
+{% extends "menu.html" %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/users.css') }}">
+    <link rel="stylesheet" href="/static/css/users.css">
+    {% block title %}<title>Usuários</title>{% endblock %}
+</head>
+<div class="container">
+    <div class="lista_users">
+        <h3>Usuários</h3>
+        <div id="linha"></div>
+
+        {% if error_message %}
+            <div class="alert alert-danger">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <ul>
+            {% for key in users.keys() %}
+                <li>
+                    <div class="user">
+                        <p class="cargo">Nome: {{ key }}</p>
+                        {% if key in admin %}
+                            <p>Cargo: Admin</p>
+                        {% else %}
+                            <p>Cargo: User</p>
+                        {% endif %}
+                        <div class="botoes">
+                            <div class="botao_editar">
+                                <p><a href="{{ url_for('login.editar_usuario', username=key) }}">Editar</a></p>  
+                            </div>
+                        </div>
+                    </div>
+                    <div id="linha_users"></div> 
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

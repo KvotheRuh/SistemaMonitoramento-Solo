@@ -1,0 +1,45 @@
+<!-- base_login.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <!-- <link rel="stylesheet" href="/static/css/login.css"> -->
+    <script src="https://kit.fontawesome.com/3a9ade90d2.js" crossorigin="anonymous"></script>
+    {% block title %}<title>Login</title>{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <div class="login_box">
+            <h2>Login</h2>
+
+            <form id="login_form" action="http://localhost:5000/validated_user" method="post">
+                <div class="input_box">
+                    <span><i class="fa-solid fa-user" style="color: #757575;"></i> Usuário</span>
+                    <input type="text" name="user" placeholder="Usuário" required>
+                </div>
+                <div class="input_box">
+                    <span><i class="fa-solid fa-lock" style="color: #757575;"></i> Senha</span>
+                    <input type="password" name="password" placeholder="Senha" required>
+                </div>
+
+                {% set mensagens = get_flashed_messages() %}
+            
+                {% if mensagens %}
+                    <div class="dados_invalidos">
+                        {% for msg in mensagens %}
+                            {{ msg }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="login_button">
+                    <p><input type="submit" value="Entrar"></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

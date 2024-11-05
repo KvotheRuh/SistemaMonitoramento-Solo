@@ -1,0 +1,48 @@
+{% extends "menu.html" %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sensores.css') }}">
+    {% block title %}<title>Sensores</title>{% endblock %}
+</head>
+<div class="container">
+    <div class="itens">
+        <ul>
+            {% for key, value in sensores.items() %}
+                <li>
+                    <h3>Sensor: {{ key }}</h3>
+                    
+                    {% if value is mapping %}
+                        {% for attr, reading in value.items() %}
+                            {{ attr }}: {{ reading }}<br>
+                        {% endfor %}
+                    {% else %}
+                        Leitura: {{ value }}<br>
+                    {% endif %}
+                    {% if role == 'admin' %}
+                    <div class="botoes">
+                        <p>
+                            <a href="{{ url_for('sensor.download_dados', sensor_id=key) }}">
+                                <input type="button" value="Baixar dados">
+                            </a>
+                        </p>
+                        <p>
+                            <a href="{{ url_for('sensor.editar_sensor', sensor_id=key) }}">
+                                <input type="button" value="Editar">
+                            </a>
+                        </p>
+                    </div>
+                    {% else %}
+                    <div class="botoes">
+                        <p>
+                            <a href="{{ url_for('sensor.download_dados', sensor_id=key) }}">
+                                <input type="button" value="Baixar dados">
+                            </a>
+                        </p>
+                    </div>
+                    {% endif %}
+                </li>                
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

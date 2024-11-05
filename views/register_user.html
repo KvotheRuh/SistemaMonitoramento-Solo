@@ -1,0 +1,71 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register_user.css') }}">
+    <link rel="stylesheet" href="/static/css/register_user.css">
+    <script src="https://kit.fontawesome.com/3a9ade90d2.js" crossorigin="anonymous"></script>
+    {% block title %}<title>Cadastrar Usuário</title>{% endblock %}
+</head>
+
+    <div class="container">
+        <div class="register_box">
+            <h2>Cadastrar Usuário</h2>
+            <form action="http://localhost:5000/add_user" method="post">
+                <div class="all_input">
+                    <div class="input_box">
+                        <span><i class="fa-solid fa-pen-nib" style="color: #757575;"></i> Nome Completo</span>
+                        <input type="text" name="name_user" id="name_user" placeholder="Digite seu nome completo" >
+                    </div>
+                    <div class="input_box">
+                        <span><i class="fa-solid fa-pen-nib" style="color: #757575;"></i> Usuário</span>
+                        <input type="text" name="user" id="user" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="input_box">
+                        <span><i class="fa-solid fa-envelope" style="color: #757575;"></i> E-mail</span>
+                        <input type="text" name="email" id="email" placeholder="Digite seu e-mail" >
+                    </div>
+                    <div class="input_box">
+                        <span><i class="fa-solid fa-lock" style="color: #757575;"></i> Senha</span>
+                        <input type="password" name="password" id="password" placeholder="Digite sua senha" required>
+                    </div>
+                    <div class="input_box">
+                        <span><i class="fa-solid fa-lock" style="color: #757575;"></i> Confirmar Senha</span>
+                        <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirme sua senha" required>
+                    </div>
+                    <div class="input_box">
+                        <span><i class="fa-sharp fa-regular fa-calendar-days" style="color: #757575;"></i>  Data de Nascimento</span>
+                        <input type="date" name="data_nasc" id="data_nasc" min="1900-01-01" max="2024-12-31" required value="2000-05-05">
+                    </div>
+                    <div class="input_box">
+                        <span><i class="fa-sharp fa-regular fa-calendar-days" style="color: #757575;"></i>  Cargo</span>
+                        <br>
+                        <div class="select_box">
+                            <select name="cargo" required>
+                                <option value="">Escolha o cargo</option>
+                                <option value="admin" name="admin">Admin</option>
+                                <option value="user" name="user">User</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                {% set mensagens = get_flashed_messages() %}
+            
+                {% if mensagens %}
+                    <div class="dados_invalidos">
+                        {% for msg in mensagens %}
+                            {{ msg }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <div class="register_button">
+                    <p><input type="submit" value="Salvar"></p>
+                    <p><a id="return" href="/sensors">Voltar</a></p>
+                </div>
+                
+            </form>
+
+            
+        </div>
+    </div>

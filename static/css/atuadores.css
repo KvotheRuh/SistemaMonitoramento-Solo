@@ -1,0 +1,174 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #3a0000;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 10rem;
+}
+
+.itens {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px; 
+    width: 50%; 
+    justify-content: center;
+}
+
+.itens ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.itens ul li {
+    width: 300px; /* Defina a largura fixa dos itens */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 10px 15px 20px rgba(0, 0, 0, 0.562);
+    background-color: #f8f8f8;
+    padding: 2rem;
+    border-radius: 6px;
+}
+
+.botoes {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+
+
+
+.botoes .action-button {
+    padding: 10px 10px;
+    border-radius: 5px;
+    background-color: #6d0000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.botoes .action-button:hover {
+    background-color: #530000b9;
+}
+
+.botoes {
+    width: 100%;
+    margin-top: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+
+
+@media (max-width: 1040px) {
+    .itens ul{
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .itens ul li {
+        width: 60%; 
+        height: auto;
+        align-items: center;
+    }
+
+    .container {
+        /* width: 100%; */
+        margin-top: 10rem; 
+    }
+
+    .itens ul {
+        gap: 10px; 
+    }
+
+    .botoes {
+        width: 100%;
+        margin-top: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .itens ul{
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .itens ul li {
+        width: auto; 
+        height: auto;
+        align-items: center;
+    }
+
+    .container {
+        /* width: 100%; */
+        margin-top: 10rem; 
+    }
+
+    .itens ul {
+        gap: 10px; 
+    }
+
+    .botoes {
+        width: 100%;
+        margin-top: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+}
+
+@media (max-width: 400px) {
+    .itens ul{
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .itens ul li {
+        width: auto; 
+        height: auto;
+        align-items: center;
+    }
+
+    .container {
+        /* width: 100%; */
+        margin-top: 10rem; 
+    }
+
+    .itens ul {
+        gap: 10px; 
+    }
+
+    .action-button{
+        width: auto;
+        margin-top: 1rem;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+
+    }
+
+}

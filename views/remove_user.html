@@ -1,0 +1,27 @@
+{% extends "menu.html" %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sensores.css') }}">
+    <link rel="stylesheet" href="/static/css/sensores.css">
+    {% block title %}<title>Remover Usuário</title>{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <div class="remove_box">
+            <h3>Remover Usuários</h3>
+            <form action="http://localhost:5000/del_user" method="post">
+                <select name="user" class="input">
+                    <option value="">Escolha o Usuário</option>
+                    {% for key, value in users.items() %}
+                        <option>{{ key }}</option>
+                    {% endfor %}
+                </select>
+                <div class="botoes">
+                    <p id="botao_deletar" ><input type="submit"
+                        value="Deletar"></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+{% endblock %}

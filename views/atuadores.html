@@ -1,0 +1,41 @@
+{% extends "menu.html" %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/atuadores.css') }}">
+    {% block title %}<title>Atuadores</title>{% endblock %}
+</head>
+<div class="container">
+    <div class="itens">
+        <ul>
+            {% for key, value in atuadores.items() %}
+                <li>
+                    <h3>Atuador</h3>
+                    Nome: {{ key }}<br>
+                    Quantidade: {{ value['quantidade'] }}<br>
+                    Status: {{ value['status'] }}
+                    {% if role == 'admin' %}
+                    <div class="botoes">
+                        <p><a href="{{ url_for('actuator.editar_atuador', atuador_nome=key) }}" class="action-button">Editar</a></p>
+                        <form action="{{ url_for('actuator.atuador_status', atuador_nome=key, acao='ligar') }}" method="post">
+                            <input type="submit" value="Ligar" class="action-button">
+                        </form>
+                        <form action="{{ url_for('actuator.atuador_status', atuador_nome=key, acao='desligar') }}" method="post">
+                            <input type="submit" value="Desligar" class="action-button">
+                        </form>
+                    </div>
+                    {% else %}
+                    <div class="botoes">
+                        <form action="{{ url_for('actuator.atuador_status', atuador_nome=key, acao='ligar') }}" method="post">
+                            <input type="submit" value="Ligar" class="action-button">
+                        </form>
+                        <form action="{{ url_for('actuator.atuador_status', atuador_nome=key, acao='desligar') }}" method="post">
+                            <input type="submit" value="Desligar" class="action-button">
+                        </form>
+                    </div>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

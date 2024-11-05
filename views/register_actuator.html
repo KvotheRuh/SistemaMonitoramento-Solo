@@ -1,0 +1,28 @@
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register_sensor_atuador.css') }}">
+    <link rel="stylesheet" href="/static/css/register_sensor_atuador.css">
+    {% block title %}<title>Cadastrar Atuador</title>{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <div class="register_box">
+        <h3>Cadastrar Atuadores</h3>
+            <form action="http://localhost:5000/add_actuator" method="post">
+                <div class="all_input">
+                    <div class="input_box">
+                    <span><i class="fa-solid fa-pen-nib" style="color: #757575;"></i> Atuador</span>
+                    <input type="text" name="atuador" id="atuador" placeholder="Atuador" required>
+                    </div>
+                <div class="input_box">
+                    <span><i class="fa-solid fa-pen-nib" style="color: #757575;"></i> Quantidade</span>
+                    <input type="text" name="quantidade" id="quantidade" placeholder="Quantidade" required>
+                </div>
+                <div class="register_button">
+                    <p><input type="submit" value="Salvar"></p>
+                    <p><a id="return" href="/actuators">Voltar</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>

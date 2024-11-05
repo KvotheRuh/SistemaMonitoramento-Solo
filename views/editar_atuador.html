@@ -1,0 +1,35 @@
+{% extends "menu.html" %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editar_atuador.css') }}">
+    {% block title %}<title>Editar Atuador</title>{% endblock %}
+</head>
+<div class="container">
+    <div class="menu">
+        <!-- Conteúdo do menu -->
+    </div>
+    <div class="edit_form">
+        <h2>Editar Atuador: {{ nome }}</h2>
+        <form action="{{ url_for('actuator.editar_atuador', atuador_nome=nome) }}" method="post">
+            <div class="input_group">
+                <label for="novo_nome">Novo Nome de Atuador:</label>
+                <input type="text" name="novo_nome" placeholder="Novo Nome de Atuador">
+            </div>
+            <div class="input_group">
+                <label for="nova_quantidade">Nova Quantidade:</label>
+                <input type="number" name="nova_quantidade" placeholder="Nova Quantidade">
+            </div>
+            <div class="input_group">
+                <label for="novo_status">Novo Status:</label>
+                <select name="novo_status">
+                    <option value="ativo">Ativo</option>
+                    <option value="inativo">Inativo</option>
+                </select>
+            </div>
+            <div class="input_group">
+                <button type="submit" class="action-button">Salvar Alterações</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
