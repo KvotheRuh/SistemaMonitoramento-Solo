@@ -1,22 +1,53 @@
 {% extends "menu.html" %}
+
 {% block content %}
 <head>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/sensores.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editar_atuador.css') }}">
     {% block title %}<title>Editar Sensor</title>{% endblock %}
 </head>
+
 <div class="container">
-    <div class="input_group">
-        <h2>Editar Sensor: {{ sensor_id }}</h2>
-        <form action="{{ url_for('sensor.salvar_sensor_editado') }}" method="POST">
-            <input type="hidden" name="sensor_antigo" value="{{ sensor_id }}">
-            <div>
-                <label for="sensor_novo">Novo nome do sensor:</label>
-                <input type="text" id="sensor_novo" name="sensor_novo" value="{{ sensor_id }}" required>
-            </div>
-            <div class="botoes">
-                <input type="submit" value="Salvar">
-            </div>
-        </form>
+    <div class="menu">
+    </div>
+    <div type="text">
+        <div class="edit_form">
+            <h2>Editar Sensor: {{ sensor.modelo }}</h2>
+            <form action="{{ url_for('sensor_.salvar_sensor_editado') }}" method="POST">
+                <input type="hidden" name="sensor_antigo" value="{{ sensor.id }}">
+                <div>
+                    <div class="input_group">
+                        <label for="">ID Sensor:</label>
+                        <input type="text" name="id" value="{{ sensor.id }}" readonly />
+                    </div>
+                    <div class="input_group">
+                        <label for="usuario_id">ID do Usuário:</label>
+                        <input type="text" id="usuario_id" name="usuario_id" value="{{ session['usuario_id'] }}" readonly>
+                    </div>
+        
+                    <div class="input_group">
+                        <label for="sensor_novo">Novo nome do sensor:</label>
+                        <input type="text" id="modelo" name="modelo" value="{{ sensor.modelo }}" required>
+                    </div>
+                    <div class="input_group">
+                        <label for="sensor_novo">Quantidade (Opcional):</label>
+                        <input type="text" id="quantidade" name="quantidade" value="{{ sensor.quantidade }}">
+                    </div>
+                    <div class="input_group">
+                        <label for="sensor_novo">Tópico:</label>
+                        <input type="text" id="topico" name="topico" value="{{ sensor.topico }}">
+                    </div>
+                    <div class="input_group">
+                        <label for="sensor_novo">Leitura (Opcional):</label>
+                        <input type="text" id="leitura" name="leitura" value="{{ sensor.leitura }}">
+                    </div>
+                </div>
+                <div class="input_group">
+                    <button type="submit" class="action-button">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
+
 {% endblock %}
+

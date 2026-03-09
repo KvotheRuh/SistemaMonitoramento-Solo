@@ -8,11 +8,15 @@
     <div class="container">
         <div class="register_box">
         <h3>Cadastrar Atuadores</h3>
-            <form action="http://localhost:5000/add_actuator" method="post">
+            <form action="http://localhost:8080/add_actuator" method="post">
+                <div class="input_box">
+                    <span><label for="usuario_id">ID do Usuário:</label></span>
+                    <input type="text" id="usuario_id" name="usuario_id" value="{{ session['usuario_id'] }}" readonly>    
+                </div>
                 <div class="all_input">
                     <div class="input_box">
                     <span><i class="fa-solid fa-pen-nib" style="color: #757575;"></i> Atuador</span>
-                    <input type="text" name="atuador" id="atuador" placeholder="Atuador" required>
+                    <input type="text" name="modelo" id="modelo" placeholder="Atuador" required>
                     </div>
                 <div class="input_box">
                     <span><i class="fa-solid fa-pen-nib" style="color: #757575;"></i> Quantidade</span>

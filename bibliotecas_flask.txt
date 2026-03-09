@@ -1,1 +1,7 @@
-pip install flask flask_mqtt flask_socketio 
+pip install flask flask_mqtt flask_socketio pymysql flask-sqlalchemy flask-login
+
+topicos para o MQTT: 
+	/dht_valor
+	/umidade_solo
+	/temperatura_solo
+	/atuador_status

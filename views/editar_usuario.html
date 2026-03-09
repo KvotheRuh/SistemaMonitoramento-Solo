@@ -6,33 +6,44 @@
 </head>
 <div class="container">
     <div class="edit_form">
-        <h2>Editar Usuário: {{ username }}</h2>
+        <h2>Editar Informações: {{ username }}</h2>
 
         {% if error_message %}
-            <div class="alert">
+            <div class="alert error">
                 {{ error_message }}
             </div>
         {% endif %}
+        
+        {% if success_message %}
+            <div class="alert success">
+                {{ success_message }}
+            </div>
+        {% endif %}
 
-        <form action="{{ url_for('login.editar_usuario', username=username) }}" method="post">
+        <form action="{{ url_for('user_.editar_usuario', username=username) }}" method="post">
             <div class="input_group">
-                <label for="novo_usuario">Novo Nome de Usuário (opcional):</label>
-                <input type="text" name="novo_usuario" placeholder="Novo Nome de Usuário">
+                <label for="novo_nome">Novo Nome:</label>
+                <input type="text" name="novo_nome" value="{{ user.nome }}" placeholder="Novo Nome">
             </div>
 
             <div class="input_group">
-                <label for="senha_antiga">Senha Atual:</label>
-                <input type="password" name="senha_antiga" required placeholder="Senha Atual">
+                <label for="novo_email">Novo Email:</label>
+                <input type="email" name="novo_email" value="{{ user.email }}" placeholder="Novo Email">
             </div>
 
             <div class="input_group">
-                <label for="nova_senha">Nova Senha (opcional):</label>
+                <label for="senha_atual">Senha Atual:</label>
+                <input type="password" name="senha_atual" required placeholder="Senha Atual">
+            </div>
+
+            <div class="input_group">
+                <label for="nova_senha">Nova Senha:</label>
                 <input type="password" name="nova_senha" placeholder="Nova Senha">
             </div>
 
             <div class="input_group">
-                <label for="confirma_senha">Confirmar Nova Senha (se aplicável):</label>
-                <input type="password" name="confirma_senha" placeholder="Confirmar Nova Senha">
+                <label for="confirmar_senha">Confirmar Nova Senha:</label>
+                <input type="password" name="confirmar_senha" placeholder="Confirmar Nova Senha">
             </div>
 
             <div class="input_group">

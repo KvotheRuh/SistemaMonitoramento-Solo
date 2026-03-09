@@ -24,13 +24,13 @@ body{
     align-items: center;
     box-shadow: 10px 15px 20px rgba(0, 0, 0, 0.562);
     background-color: #f8f8f8;
-    padding: 2rem;
+    padding: 0.1rem;
     border-radius: 6px;
 
 }
 
 .register_box{
-    width: 100%;
+    width: 190%;
     display: flex;
     justify-content: center;
     flex-direction: column;

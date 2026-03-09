@@ -8,28 +8,37 @@
     <div class="menu">
         <!-- Conteúdo do menu -->
     </div>
-    <div class="edit_form">
-        <h2>Editar Atuador: {{ nome }}</h2>
-        <form action="{{ url_for('actuator.editar_atuador', atuador_nome=nome) }}" method="post">
-            <div class="input_group">
-                <label for="novo_nome">Novo Nome de Atuador:</label>
-                <input type="text" name="novo_nome" placeholder="Novo Nome de Atuador">
-            </div>
-            <div class="input_group">
-                <label for="nova_quantidade">Nova Quantidade:</label>
-                <input type="number" name="nova_quantidade" placeholder="Nova Quantidade">
-            </div>
-            <div class="input_group">
-                <label for="novo_status">Novo Status:</label>
-                <select name="novo_status">
-                    <option value="ativo">Ativo</option>
-                    <option value="inativo">Inativo</option>
-                </select>
-            </div>
-            <div class="input_group">
-                <button type="submit" class="action-button">Salvar Alterações</button>
-            </div>
-        </form>
-    </div>
+        <div class="edit_form">
+            <h2>Editar Atuador: {{ atuador.modelo }}</h2>
+            <form action="http://localhost:8080/salvar_atuador" method="post">
+                <div class="input_group">
+                    <label for="id">ID do Atuador:</label>
+                    <input type="text" name="id" value="{{ atuador.id }}" readonly>
+                </div>
+                <div class="input_group">
+                    <label for="usuario_id">ID do Usuário:</label>
+                    <input type="text" id="usuario_id" name="usuario_id" value="{{ session['usuario_id'] }}" readonly>
+                </div>
+                <div class="input_group">
+                    <label for="modelo">Novo Nome de Atuador:</label>
+                    <input type="text" name="modelo" placeholder="Novo Nome de Atuador" value="{{ atuador.modelo }}">
+                </div>
+                <div class="input_group">
+                    <label for="quantidade">Nova Quantidade:</label>
+                    <input type="number" name="quantidade" placeholder="Nova Quantidade" value="{{ atuador.quantidade }}">
+                </div>
+                <div class="input_group">
+                    <label for="novo_status">Novo Status:</label>
+                    <select name="novo_status">
+                        <option value="ativo" {% if atuador.status == 'ativo' %}selected{% endif %}>Ativo</option>
+                        <option value="inativo" {% if atuador.status == 'inativo' %}selected{% endif %}>Inativo</option>
+                    </select>
+                </div>
+                <div class="input_group">
+                    <button type="submit" class="action-button">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </input>
 </div>
 {% endblock %}

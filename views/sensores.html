@@ -4,29 +4,38 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/sensores.css') }}">
     {% block title %}<title>Sensores</title>{% endblock %}
 </head>
+
 <div class="container">
     <div class="itens">
+        {% if sensores %}
         <ul>
-            {% for key, value in sensores.items() %}
+            {% for sensor in sensores %}
                 <li>
-                    <h3>Sensor: {{ key }}</h3>
-                    
-                    {% if value is mapping %}
-                        {% for attr, reading in value.items() %}
-                            {{ attr }}: {{ reading }}<br>
-                        {% endfor %}
+                    <h3>Sensor: {{ sensor.modelo }}</h3>
+                    Quantidade: {{ sensor.quantidade }}<br>
+
+                    {% if sensor.modelo == 'DHT22' %}
+                    <p>Temperatura: {{ sensor.leitura }} °C</p>
+                    {% elif sensor.modelo == 'UMIDADE DO SOLO' %}
+                        <p>Umidade: {{ sensor.leitura }} %</p>
+                    {% elif sensor.modelo == 'DS18B20' %}
+                        <p>Temperatura: {{ sensor.leitura }} °C</p>
                     {% else %}
-                        Leitura: {{ value }}<br>
+                        <p>Leitura: {{ sensor.leitura }}</p>
                     {% endif %}
+
+
+
                     {% if role == 'admin' %}
                     <div class="botoes">
                         <p>
-                            <a href="{{ url_for('sensor.download_dados', sensor_id=key) }}">
+                            <a href="{{ url_for('sensor_.download_dados', sensor_id=sensor.id) }}">
                                 <input type="button" value="Baixar dados">
                             </a>
                         </p>
+
                         <p>
-                            <a href="{{ url_for('sensor.editar_sensor', sensor_id=key) }}">
+                            <a href="{{ url_for('sensor_.editar_sensor', id=sensor.id) }}">
                                 <input type="button" value="Editar">
                             </a>
                         </p>
@@ -34,15 +43,18 @@
                     {% else %}
                     <div class="botoes">
                         <p>
-                            <a href="{{ url_for('sensor.download_dados', sensor_id=key) }}">
+                            <a href="{{ url_for('sensor_.download_dados', sensor_id=sensor.id) }}">
                                 <input type="button" value="Baixar dados">
                             </a>
                         </p>
                     </div>
                     {% endif %}
-                </li>                
+                </li>
             {% endfor %}
         </ul>
+        {% else %}
+        <p>Não há sensores registrados.</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

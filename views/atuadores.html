@@ -7,30 +7,47 @@
 <div class="container">
     <div class="itens">
         <ul>
-            {% for key, value in atuadores.items() %}
+            {% for atuador in atuadores %}
                 <li>
+                    
                     <h3>Atuador</h3>
-                    Nome: {{ key }}<br>
-                    Quantidade: {{ value['quantidade'] }}<br>
-                    Status: {{ value['status'] }}
+                    Nome: {{ atuador.modelo }}<br>
+                    Quantidade: {{ atuador.quantidade }}<br>
+                    Status: {{ atuador.status }}
                     {% if role == 'admin' %}
                     <div class="botoes">
-                        <p><a href="{{ url_for('actuator.editar_atuador', atuador_nome=key) }}" class="action-button">Editar</a></p>
-                        <form action="{{ url_for('actuator.atuador_status', atuador_nome=key, acao='ligar') }}" method="post">
-                            <input type="submit" value="Ligar" class="action-button">
+                        <p>
+                            <a href="{{ url_for('actuator_.editar_atuador', id=atuador.id) }}" class="action-button">
+                                Editar
+                            </a>
+                        </p>
+
+                        <form action="{{ url_for('actuator_.atuador_status') }}" method="POST">
+                            <input type="hidden" name="id" value="{{ atuador.id }}">
+                            <button type="submit" name="acao" value="Ligar bomba" class="action-button">Ligar</button>
+                            <button type="submit" name="acao" value="Desligar bomba" class="action-button">Desligar</button>
                         </form>
-                        <form action="{{ url_for('actuator.atuador_status', atuador_nome=key, acao='desligar') }}" method="post">
-                            <input type="submit" value="Desligar" class="action-button">
-                        </form>
+
+                        <p>
+                            <a href="{{ url_for('actuator_.download_dados_atuadores', atuador_id=atuador.id) }}">
+                                <input type="button" class="action-button" value="Baixar dados">
+                            </a>
+                            
+                        </p>
                     </div>
                     {% else %}
                     <div class="botoes">
-                        <form action="{{ url_for('actuator.atuador_status', atuador_nome=key, acao='ligar') }}" method="post">
-                            <input type="submit" value="Ligar" class="action-button">
+                        <form action="{{ url_for('actuator_.atuador_status') }}" method="POST">
+                            <input type="hidden" name="id" value="{{ atuador.id }}">
+                            <button type="submit" name="acao" value="Ligar bomba" class="action-button">Ligar</button>
+                            <button type="submit" name="acao" value="Desligar bomba" class="action-button">Desligar</button>
                         </form>
-                        <form action="{{ url_for('actuator.atuador_status', atuador_nome=key, acao='desligar') }}" method="post">
-                            <input type="submit" value="Desligar" class="action-button">
-                        </form>
+
+                        <p>
+                            <a href="{{ url_for('actuator_.download_dados_atuadores', atuador_id=atuador.id) }}">
+                                <input type="button" class="action-button" value="Baixar dados">
+                            </a>
+                        </p>
                     </div>
                     {% endif %}
                 </li>

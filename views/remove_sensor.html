@@ -9,18 +9,22 @@
     <div class="container">
         <div class="remove_box">
             <h3>Remover Sensores</h3>
-            <form action="http://localhost:5000/del_sensor" method="post">
+            <form action="{{ url_for('sensor_.del_sensor') }}" method="POST">
                 <select name="sensor" class="input">
                     <option value="">Escolha o Sensor</option>
-                    {% for key, value in sensores.items() %}
-                        <option>{{ key }}</option>
+                    {% for sensor in sensores %}
+                        <option value="{{ sensor.id }}">{{ sensor.id }} - {{ sensor.modelo }}</option>
                     {% endfor %}
                 </select>
                 <div class="botoes">
-                    <p id="botao_deletar" ><input type="submit"
-                        value="Deletar"></p>
+                    <p id="botao_deletar">
+                        <input type="submit" value="Deletar">
+                    </p>
                 </div>
             </form>
+            
+            
+            
         </div>
     </div>
 </body>

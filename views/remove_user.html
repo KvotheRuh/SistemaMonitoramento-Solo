@@ -2,23 +2,34 @@
 {% block content %}
 <head>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/sensores.css') }}">
-    <link rel="stylesheet" href="/static/css/sensores.css">
     {% block title %}<title>Remover Usuário</title>{% endblock %}
 </head>
 <body>
     <div class="container">
         <div class="remove_box">
             <h3>Remover Usuários</h3>
-            <form action="http://localhost:5000/del_user" method="post">
+            
+            {% if error_message %}
+                <div class="alert error">
+                    {{ error_message }}
+                </div>
+            {% endif %}
+            
+            {% if success_message %}
+                <div class="alert success">
+                    {{ success_message }}
+                </div>
+            {% endif %}
+
+            <form action="{{ url_for('user_.del_user') }}" method="post">
                 <select name="user" class="input">
                     <option value="">Escolha o Usuário</option>
-                    {% for key, value in users.items() %}
-                        <option>{{ key }}</option>
+                    {% for user in users %}
+                        <option value="{{ user.id }}">{{ user.nome }} - ({{ user.cargo }})</option>
                     {% endfor %}
                 </select>
                 <div class="botoes">
-                    <p id="botao_deletar" ><input type="submit"
-                        value="Deletar"></p>
+                    <input type="submit" value="Deletar">
                 </div>
             </form>
         </div>

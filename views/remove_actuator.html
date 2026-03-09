@@ -8,11 +8,11 @@
     <div class="container">
         <div class="remove_box">
             <h3>Remover Atuadores</h3>
-            <form action="http://localhost:5000/del_actuator" method="post">
+            <form action="{{ url_for('actuator_.del_actuator') }}" method="post">
                 <select name="atuador" class="input">
                     <option value="">Escolha o atuador</option>
-                    {% for key, value in atuadores.items() %}
-                        <option>{{ key }}</option>
+                    {% for atuador in atuadores %}
+                    <option value="{{ atuador.id }}">{{ atuador.id}} - {{ atuador.modelo }}</option>
                     {% endfor %}
                 </select>
                 <div class="botoes">

@@ -17,18 +17,14 @@
         {% endif %}
 
         <ul>
-            {% for key in users.keys() %}
+            {% for user in users %}
                 <li>
                     <div class="user">
-                        <p class="cargo">Nome: {{ key }}</p>
-                        {% if key in admin %}
-                            <p>Cargo: Admin</p>
-                        {% else %}
-                            <p>Cargo: User</p>
-                        {% endif %}
+                        <p class="cargo">Nome: {{ user[0] }}</p>
+                        <p>Cargo: {{ user[1] }}</p>
                         <div class="botoes">
                             <div class="botao_editar">
-                                <p><a href="{{ url_for('login.editar_usuario', username=key) }}">Editar</a></p>  
+                                <p><a href="{{ url_for('user_.editar_usuario', username=user[0]) }}">Editar</a></p>  
                             </div>
                         </div>
                     </div>
@@ -39,3 +35,4 @@
     </div>
 </div>
 {% endblock %}
+
